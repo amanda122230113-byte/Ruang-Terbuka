@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Amanda Liana Putri-Persebaran Ruang Terbuka Hijau</title>
+    </head>
+    <body>
+        <div id="map"></div>
+        
+        <!-- Leaflet JS -->
+         <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+         <script>
+         // Inisialisasi peta di Jakarta
+         // var map = L.map('map').setView([-6.2088, 106.8456], 12);
+          
+         // Tambahkan layer peta dari OpenStreetMap
+         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
+        }).addTo(map);
+        
+        // Ikon hijau untuk RTH
+        var greenIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+            shadowUrl: 'https://unpkg.com/leaflet/dist/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+        
+        // Data RTH di Jakarta
+        var rthData = [
+            {
+                nama: "Taman Suropati",
+                koordinat: [-6.1972, 106.8325],
+                deskripsi: "Taman bersejarah dengan suasana rindang, pusat aktivitas seni dan budaya."
+            },
+            {
+                nama: "Taman Menteng",
+                koordinat: [-6.1976, 106.8329],
+                deskripsi: "Taman modern dengan fasilitas olahraga, cocok untuk keluarga dan anak-anak."
+            },
+            {
+                nama: "Lapangan Banteng",
+                koordinat: [-6.1702, 106.8320],
+                deskripsi: "Taman kota ikonik dengan air mancur menari dan ruang publik terbuka."
+            },
+            {
+                nama: "Taman Tebet Eco Park",
+                koordinat: [-6.2381, 106.8567],
+                deskripsi: "Taman baru yang ramah lingkungan dengan area hijau luas untuk rekreasi."
+            }
+        ];
+        
+        // Tambahkan marker ke peta
+        rthData.forEach(function(rth) {
+            L.marker(rth.koordinat, {icon: greenIcon})
+            .addTo(map)
+            .bindPopup("<b>" + rth.nama + "</b><br>" + rth.deskripsi);
+        });
+        </script>
+    </body>
+</html>
